@@ -1,0 +1,46 @@
+<div class="container mt-4">
+    <h2>{{ isEdit ? 'Edit Job Application' : 'Add Job Application' }}</h2>
+    <form (ngSubmit)="saveJob()">
+      <div class="form-row">
+        <label for="company">Company</label>
+        <input id="company" type="text" [(ngModel)]="job.company" name="company" required>
+      </div>
+      <div class="form-row">
+        <label for="position">Position</label>
+        <input id="position" type="text" [(ngModel)]="job.position" name="position" required>
+      </div>
+      <div class="form-row">
+        <label for="Portal">Portal</label>
+        <select id="portal" [(ngModel)]="job.portal" name="portal">
+          <option value="">Select Portal</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Xing">Xing</option>
+          <option value="Stepstone">Stepstone</option>
+          <option value="Indeed">Indeed</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="status">Status</label>
+        <select id="status" [(ngModel)]="job.status" name="status">
+          <option value="">Select Status</option>
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="dateApplied">Date Applied</label>
+        <input id="dateApplied" type="date" [(ngModel)]="job.dateApplied" name="dateApplied">
+      </div>
+      <div class="form-row">
+        <label for="notes">Notes</label>
+        <textarea id="notes" [(ngModel)]="job.notes" name="notes" placeholder="Notes"></textarea>
+      </div>
+      <div class="form-buttons">
+        <button type="submit" class="add-btn">{{ isEdit ? 'Update' : 'Add' }}</button>
+        <button type="button" class="add-btn" (click)="cancelForm()">Cancel</button>
+      </div>
+    </form>
+  </div>

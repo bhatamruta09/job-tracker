@@ -1,0 +1,40 @@
+<section class="jobs-section">
+      <h2>Job Applications <button class="add-btn" (click)="goToAddForm()">Add New Job</button></h2>
+</section>
+
+<table border="1">
+  <tr>
+    <!--<th>ID</th>-->
+    <th>Company<input type="text" [(ngModel)]="companySearch" (input)="onCompanySearch()" 
+    placeholder="Search company..."></th>
+    <th>Position</th>
+    <th>Portal<select [(ngModel)]="selectedPortal" (change)="filterJobs()">
+          <option value="">All</option>
+          <option *ngFor="let p of portals" [value]="p">{{ p }}</option>
+        </select></th>
+    <th>Status<select [(ngModel)]="selectedStatus" (change)="filterJobs()">
+          <option value="">All</option>
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select></th>
+    <th>Date Applied</th>
+    <th>Notes</th>
+    <th>Actions <button type="button" (click)="resetFilters()">Reset</button></th>
+  </tr>
+  <tr *ngFor="let job of filteredJobs"[ngClass]="getStatusClass(job.status)">
+    <!--<td>{{job.id}}</td>-->
+    <td>{{job.company}}</td>
+    <td>{{job.position}}</td>
+    <td>{{job.portal}}</td>
+    <td>{{job.status}}</td>
+    <td>{{job.dateApplied | date:'dd/MM/yyyy' }}</td>
+    <td>{{job.notes}}</td>
+    <td>
+      <button mat-icon-button color="primary" (click)="goToEditForm(job)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="deleteJob(job.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </tr>
+</table>

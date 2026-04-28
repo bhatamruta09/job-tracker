@@ -1,0 +1,6 @@
+.env
+*.txt
+.DS_Store
+Thumbs.db
+job-tracker-backend/.metadata/
+job-tracker-backend/job-tracker-backend/data/

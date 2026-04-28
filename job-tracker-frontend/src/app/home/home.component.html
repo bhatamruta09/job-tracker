@@ -1,0 +1,40 @@
+
+<div class="home-container">
+    <!-- Dashboard Section -->
+    <!--<section class="dashboard-section">-->
+      <!--<h2>Dashboard</h2>-->
+      <!--<table>
+        <tr><th><h2>Dashboard</h2></th><th><h2> | </h2></th><th><h2>Jobs</h2></th></tr>
+      </table>-->
+
+     <!-- <div>
+        <a routerLink="/dashboard" >Dashboard</a>
+        <a routerLink="/jobs" >Jobs</a>
+      </div>
+
+      <app-dashboard [jobs]="jobs"></app-dashboard>-->
+    <!--</section>-->
+    
+    <!--
+    -- Jobs Section --
+    <section class="jobs-section">
+      <h2>Jobs <button class="add-btn" (click)="goToAddForm()">Add</button></h2>
+      <app-job-list 
+      [jobs]="jobs"
+      (editJob)="onEditJob($event)"
+      (deleteJobEvent)="onDeleteJob($event)">
+      </app-job-list>
+
+       -- Show job form only when addFormVisible = true --
+       <app-job-form
+       *ngIf="addFormVisible"
+       [isEdit]="isEdit"
+       [job]="selectedJob"
+       (jobAdded)="onJobAdded($event)"
+       (jobUpdated)="onJobUpdated($event)"   
+       (cancel)="addFormVisible = false">
+     </app-job-form>
+    </section>
+    -->
+   
+  </div>

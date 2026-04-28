@@ -1,0 +1,55 @@
+<h2>Analytics</h2>
+<div class="dashboard-container">
+    <!-- KPI Card -->
+    <div class="kpi-card" (click)="goToJobsWithFilter('status','All')">
+      <h3>Total Jobs</h3>
+      <p>{{ totalJobs }}</p>
+    </div>
+    <div class="kpi-card" (click)="goToJobsWithFilter('status','Applied')">
+      <h3>Applied</h3>
+      <p>{{ jobsApplied }}</p>
+    </div>
+    <div class="kpi-card" (click)="goToJobsWithFilter('status','Rejected')">
+      <h3>Rejected</h3>
+      <p>{{ jobsRejected }}</p>
+    </div>
+    <div class="kpi-card" (click)="goToJobsWithFilter('status','Interview')">
+      <h3>Interview</h3>
+      <p>{{ jobsInterviewed }}</p>
+    </div>
+</div>
+<div class="dashboard-container">
+      <!-- Pie Chart --><!-- [options]="pieChartOptions" on line 15-->
+    <div class="chart-container">
+      <canvas baseChart
+        [datasets]="pieChartData"
+        [labels]="pieChartLabels"
+        [chartType]="pieChartType"     
+        [legend]="pieChartLegend"
+        (chartClick)="onStatusPieChartClick($event)">
+      </canvas>
+    </div>
+
+     <!-- Pie chart: Jobs by Portal -->
+    <div class="chart-container">
+      <h3>Jobs by Portal</h3>
+      <canvas baseChart
+        [datasets]="portalChartData"
+        [labels]="portalChartLabels"
+        [chartType]="portalChartType"
+        [legend]="portalChartLegend"
+        (chartClick)="onPortalPieChartClick($event)">
+      </canvas>
+    </div>
+     <!-- Bar chart -->
+    <div class="chart-box">
+      <h3>Jobs Applied Per Week</h3>
+      <canvas baseChart
+              [datasets]="barChartData"
+              [labels]="barChartLabels"
+              [chartType]="barChartType"
+              [legend]="barChartLegend"
+              [options]="barChartOptions">
+      </canvas>
+    </div>
+</div>  

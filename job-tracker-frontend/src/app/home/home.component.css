@@ -1,0 +1,61 @@
+.home-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* dashboard smaller, jobs bigger */
+    gap: 2rem;
+    padding: 1rem;
+    width: 100%;
+  }
+  
+  .dashboard-section,
+  .jobs-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    min-height: 100vh;
+    width: 100%;
+  }
+  
+  h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+    display: flex;           /* align children in a row */
+    justify-content: space-between; /* push h2 left, button right */
+    align-items: center;     /* vertically center them */
+    margin-bottom: 1rem;     /* spacing below */
+  }
+
+  .add-btn {
+    padding: 0.5rem 1rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .add-btn:hover {
+    background-color: #0056b3;
+  }
+
+  .tabs-section {
+  display: flex;
+  gap: 20px;
+  background: #1976d2;
+  padding: 10px 20px;
+  width: 100%;
+}
+
+.tabs-section a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navbar a.active {
+  border-bottom: 2px solid yellow;
+}
+

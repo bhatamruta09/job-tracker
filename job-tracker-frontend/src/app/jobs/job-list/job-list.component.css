@@ -1,0 +1,86 @@
+.add-btn {
+    padding: 0.5rem 1rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+  padding: 5px 5px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background-color: grey;
+  color: white;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+/*tr:hover {
+  background-color: #f1f1f1;
+}*/
+
+/* Buttons inside table row */
+button {
+  padding: 5px 10px;
+  margin-right: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light/neutral color buttons for table actions */
+button.edit-btn {
+  background-color: #e0e0e0; /* light grey */
+  color: #333;
+  border-color: #ccc;
+}
+
+button.edit-btn:hover {
+  background-color: #d5d5d5;
+}
+
+button.delete-btn {
+  background-color: #e0e0e0; /* slightly lighter grey */
+  color: #333;
+  border-color: #ccc;
+}
+
+button.delete-btn:hover {
+  background-color: #e8e8e8;
+}
+
+/* Keep buttons in the same row */
+td > button {
+  display: inline-block;
+}
+.status-applied {
+  background-color:lightblue; 
+}
+
+.status-interview {
+  background-color: lightgoldenrodyellow; 
+}
+
+.status-offer {
+  background-color: lightgreen; 
+}
+
+.status-rejected {
+  background-color: orange; 
+}

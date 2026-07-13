@@ -32,7 +32,7 @@ services:
       - db
 
   backend:
-    build: ./job-tracker-backend/job-tracker-backend
+    build: ./job-tracker-backend
     image: jobtracker-backend
     container_name: jobtracker-backend
     ports:

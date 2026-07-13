@@ -18,19 +18,22 @@ import com.springboot.demo.repository.JobApplicationRepository;
 @Service
 public class JobApplicationService {
 
-	 @Autowired
-	    private JobApplicationRepository repo;
+	private final JobApplicationRepository repo;
 
-	    public List<JobApplication> getAll() { return repo.findAll(); }
-	    public JobApplication save(JobApplication job) { return repo.save(job); }
-	    public Optional<JobApplication> getById(Long id) { return repo.findById(id); }
-	    public void delete(Long id) { repo.deleteById(id); }
-	    public List<JobApplication> getJobs(String status, String portal) {
+	public JobApplicationService(JobApplicationRepository repo) {
+	    this.repo = repo;
+	}
+
+	public List<JobApplication> getAll() { return repo.findAll(); }
+	public JobApplication save(JobApplication job) { return repo.save(job); }
+	public Optional<JobApplication> getById(Long id) { return repo.findById(id); }
+	public void delete(Long id) { repo.deleteById(id); }
+	public List<JobApplication> getJobs(String status, String portal) {
 	        Specification<JobApplication> spec = Specification.where(JobApplicationSpecs.hasStatus(status))
 	                                                          .and(JobApplicationSpecs.hasPortal(portal));
 	        return repo.findAll(spec);
 	    }
-	    public List<Map<String, Object>> getJobsPerPortal() {
+	public List<Map<String, Object>> getJobsPerPortal() {
 	        List<Object[]> results = repo.countJobsByPortal();
 	        List<Map<String, Object>> response = new ArrayList<>();
 

@@ -1,3 +1,4 @@
 export const environment = {
-  production: true
+  production: true,
+  apiUrl: '/api/jobs/'  // nginx proxy handles this in Docker
 };

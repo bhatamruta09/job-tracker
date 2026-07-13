@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { HttpClient, HttpParams} from '@angular/common/http';
 import { tap } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
 
 export interface JobApplication {
   id?: number;
@@ -18,7 +19,8 @@ export interface JobApplication {
 })
 export class JobService {
 
-  private apiUrl = 'http://localhost:8082/api/jobs/';
+  //private apiUrl = 'http://localhost:8082/api/jobs/';
+  private apiUrl = environment.apiUrl;
   private jobs: JobApplication[] = [];
     // Reactive job list
   private jobsSubject = new BehaviorSubject<JobApplication[]>([]);
@@ -111,4 +113,7 @@ loadJobs(forceReload: boolean = false): Observable<JobApplication[]> {
     return this.http.get<{ portal: string; count: number }[]>(`${this.apiUrl}per-portal`);
   }
 
+  getJobsSnapshot(): JobApplication[] {
+  return this.jobsSubject.value;
+}
 }

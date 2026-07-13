@@ -37,10 +37,11 @@ public class JobApplicationController {
 		return service.getJobs(status, portal);
 	}
 	    
-    @PostMapping
-    public JobApplication create(@RequestBody JobApplication job) {
-        return service.save(job);
-    }
+	@PostMapping
+	public ResponseEntity<JobApplication> create(@RequestBody JobApplication job) {
+	    JobApplication saved = service.save(job);
+	    return ResponseEntity.status(201).body(saved);
+	}
 
     @GetMapping("/{id}")
     public ResponseEntity<JobApplication> getById(@PathVariable Long id) {
@@ -58,8 +59,11 @@ public class JobApplicationController {
     }
 
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
-        service.delete(id);
+    public ResponseEntity<Object> delete(@PathVariable Long id) {
+        return service.getById(id).map(existing -> {
+            service.delete(id);
+            return ResponseEntity.<Void>noContent().build();
+        }).orElse(ResponseEntity.notFound().build());
     }
     
     @GetMapping("/per-portal")
